@@ -15,6 +15,12 @@ export const profile = {
   ],
 };
 
+export const stats = [
+  { label: "Years in industry", value: "2+" },
+  { label: "Daily txns at Amazon Pay", value: "1M+" },
+  { label: "CMU GPA", value: "4.1" },
+];
+
 export const facts = [
   { label: "Name", value: "Amey Gupta" },
   { label: "School", value: "Carnegie Mellon University" },
@@ -237,5 +243,5 @@ export const places = [
   { id: "bangalore", name: "Bangalore", caption: "Amazon Pay at Amazon" },
   { id: "pune", name: "Pune", caption: "Backend at OneCard" },
   { id: "pilani", name: "Pilani", caption: "Four years at BITS" },
-  { id: "delhi", name: "New Delhi", caption: "Where I grew up" },
+  { id: "delhi", name: "New Delhi", caption: "Hometown" },
 ];

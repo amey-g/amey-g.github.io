@@ -9,14 +9,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "cutout": "node scripts/cutout.mjs",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.2",
     "astro": "^7.4.4",
-    "gsap": "^3.15.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "sharp": "^0.35.5"
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0"
   }
 }
