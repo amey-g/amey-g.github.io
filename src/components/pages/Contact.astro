@@ -1,0 +1,42 @@
+---
+import Icon from "../Icon.astro";
+import { profile } from "../../data/content";
+
+const { active = false } = Astro.props;
+---
+
+<article class:list={["contact", { active }]} data-page="contact">
+  <header>
+    <h2 class="h2 article-title">Contact</h2>
+  </header>
+
+  <section class="mapbox">
+    <figure>
+      <iframe
+        title="Map of Carnegie Mellon University, Pittsburgh"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-79.9700%2C40.4300%2C-79.9170%2C40.4560&layer=mapnik&marker=40.4433%2C-79.9436"
+        loading="lazy"></iframe>
+    </figure>
+  </section>
+
+  <section class="contact-form">
+    <h3 class="h3 form-title">Say hello</h3>
+    <p class="form-note">
+      Hiring, want to talk systems, or one short on your quiz team? This opens a pre-filled email to <a
+        href={`mailto:${profile.email}`}>{profile.email}</a
+      >.
+    </p>
+
+    <form class="form" data-contact-form data-email={profile.email} novalidate>
+      <div class="input-wrapper">
+        <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input />
+        <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input />
+      </div>
+      <textarea name="message" class="form-input" placeholder="Your message" required data-form-input></textarea>
+      <button class="form-btn" type="submit" disabled data-form-btn>
+        <Icon name="send" size={18} />
+        <span>Send message</span>
+      </button>
+    </form>
+  </section>
+</article>

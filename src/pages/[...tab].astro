@@ -1,0 +1,150 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Sidebar from "../components/Sidebar.astro";
+import About from "../components/pages/About.astro";
+import Resume from "../components/pages/Resume.astro";
+import Portfolio from "../components/pages/Portfolio.astro";
+import Life from "../components/pages/Life.astro";
+import Contact from "../components/pages/Contact.astro";
+
+const tabs = [
+  { id: "about", label: "About", path: "/" },
+  { id: "resume", label: "Resume", path: "/resume" },
+  { id: "projects", label: "Projects", path: "/projects" },
+  { id: "life", label: "Life", path: "/life" },
+  { id: "contact", label: "Contact", path: "/contact" },
+];
+
+export function getStaticPaths() {
+  return [undefined, "resume", "projects", "life", "contact"].map((tab) => ({ params: { tab } }));
+}
+
+const current = Astro.params.tab ?? "about";
+const siteTitle = "Amey Gupta · Software Engineer";
+const tabTitle = (id: string) =>
+  id === "about" ? siteTitle : `${tabs.find((t) => t.id === id)!.label} · Amey Gupta`;
+---
+
+<Layout
+  title={tabTitle(current)}
+  description="Amey Gupta is a software engineer and Master of Software Engineering student at Carnegie Mellon, previously at Amazon, Alstom and OneCard."
+>
+  <main>
+    <Sidebar />
+
+    <div class="main-content">
+      <nav class="navbar" aria-label="Sections">
+        <ul class="navbar-list">
+          {
+            tabs.map((t) => (
+              <li class="navbar-item">
+                <a
+                  href={t.path}
+                  class:list={["navbar-link", { active: t.id === current }]}
+                  data-nav-link={t.id}
+                  data-title={tabTitle(t.id)}
+                  aria-current={t.id === current ? "page" : undefined}
+                >
+                  {t.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <About active={current === "about"} />
+      <Resume active={current === "resume"} />
+      <Portfolio active={current === "projects"} />
+      <Life active={current === "life"} />
+      <Contact active={current === "contact"} />
+    </div>
+  </main>
+</Layout>
+
+<script>
+  const pages = document.querySelectorAll<HTMLElement>("[data-page]");
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
+
+  const linkFor = (id: string) => [...links].find((l) => l.dataset.navLink === id);
+  const idFromPath = (path: string) => path.replace(/^\/|\/$|\.html$/g, "") || "about";
+
+  function show(id: string, scroll: boolean) {
+    const link = linkFor(id) ?? linkFor("about")!;
+    const target = link.dataset.navLink!;
+    pages.forEach((p) => p.classList.toggle("active", p.dataset.page === target));
+    links.forEach((l) => {
+      l.classList.toggle("active", l === link);
+      if (l === link) l.setAttribute("aria-current", "page");
+      else l.removeAttribute("aria-current");
+    });
+    document.title = link.dataset.title!;
+    if (scroll) window.scrollTo(0, 0);
+  }
+
+  links.forEach((link) =>
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      if (link.pathname !== location.pathname) history.pushState(null, "", link.pathname);
+      show(link.dataset.navLink!, true);
+    }),
+  );
+  window.addEventListener("popstate", () => show(idFromPath(location.pathname), false));
+
+  // Old hash links (/#portfolio, /#resume) from the previous version of the site
+  const legacy = location.hash.slice(1).replace(/^portfolio$/, "projects");
+  const legacyLink = linkFor(legacy);
+  if (legacyLink) {
+    history.replaceState(null, "", legacyLink.pathname);
+    show(legacy, false);
+  }
+
+  // Sidebar contacts toggle (tablet and mobile)
+  const sidebar = document.querySelector<HTMLElement>("[data-sidebar]")!;
+  const sidebarBtn = document.querySelector<HTMLButtonElement>("[data-sidebar-btn]")!;
+  sidebarBtn.addEventListener("click", () => {
+    const open = sidebar.classList.toggle("active");
+    sidebarBtn.setAttribute("aria-expanded", String(open));
+    sidebarBtn.querySelector("span")!.textContent = open ? "Hide Contacts" : "Show Contacts";
+  });
+
+  // Portfolio filter
+  const items = document.querySelectorAll<HTMLElement>("[data-filter-item]");
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>("[data-filter-btn]");
+  const filterSelect = document.querySelector<HTMLSelectElement>("[data-filter-select]")!;
+
+  function filter(category: string) {
+    items.forEach((it) => it.classList.toggle("active", category === "All" || it.dataset.category === category));
+    filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filterBtn === category));
+    filterSelect.value = category;
+  }
+  filterBtns.forEach((b) => b.addEventListener("click", () => filter(b.dataset.filterBtn!)));
+  filterSelect.addEventListener("change", () => filter(filterSelect.value));
+
+  // Modals (highlights and projects)
+  document.querySelectorAll<HTMLElement>("[data-modal-open]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      (document.getElementById(btn.dataset.modalOpen!) as HTMLDialogElement | null)?.showModal();
+    }),
+  );
+  document.querySelectorAll<HTMLDialogElement>("dialog.modal").forEach((dialog) => {
+    dialog.querySelector("[data-modal-close]")!.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+
+  // Contact form: compose a mailto: link
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]")!;
+  const formBtn = form.querySelector<HTMLButtonElement>("[data-form-btn]")!;
+  form.addEventListener("input", () => (formBtn.disabled = !form.checkValidity()));
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) return;
+    const data = new FormData(form);
+    const name = String(data.get("fullname")).trim();
+    const body = `${String(data.get("message")).trim()}\n\n${name}\n${String(data.get("email")).trim()}`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(`Hello from ${name}`)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

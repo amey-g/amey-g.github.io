@@ -1,5 +1,5 @@
 ---
-import "../styles/chat.css";
+import "../styles/vcard.css";
 
 interface Props {
   title: string;
@@ -18,18 +18,15 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL("/scene/amey-character.webp", Astro.site)} />
-    <meta name="theme-color" content="#212121" />
+    <meta property="og:image" content={new URL("/images/amey-portrait.jpg", Astro.site)} />
+    <meta name="theme-color" content="#121212" />
     <link rel="icon" type="image/png" href="/images/AG.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script is:inline>
-      document.documentElement.dataset.theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
-    </script>
   </head>
   <body>
     <slot />

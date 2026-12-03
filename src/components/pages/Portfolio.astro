@@ -1,0 +1,109 @@
+---
+import Icon from "../Icon.astro";
+import { projects } from "../../data/content";
+
+const categories = ["All", ...["AI", "Backend", "Full-stack", "Web3", "Research"].filter((c) =>
+  projects.some((p) => p.category === c),
+)];
+const hues = [45, 200, 265, 150, 15, 320, 185];
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const flag = (s: string) => `--${slug(s)}`;
+
+const { active = false } = Astro.props;
+---
+
+<article class:list={["portfolio", { active }]} data-page="projects">
+  <header>
+    <h2 class="h2 article-title">Projects</h2>
+  </header>
+
+  <section class="projects">
+    <ul class="filter-list">
+      {
+        categories.map((c, i) => (
+          <li class="filter-item">
+            <button type="button" class:list={{ active: i === 0 }} data-filter-btn={c}>
+              {c}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="filter-select-box">
+      <select class="filter-select" data-filter-select aria-label="Filter projects">
+        {categories.map((c) => <option value={c}>{c === "All" ? "Select category" : c}</option>)}
+      </select>
+      <Icon name="chevron" size={16} />
+    </div>
+
+    <ul class="project-list">
+      {
+        projects.map((p, i) => (
+          <li class="project-item active" data-filter-item data-category={p.category}>
+            <button type="button" data-modal-open={`project-${i}`}>
+              <figure class="project-img" style={`--hue: ${hues[i % hues.length]}`}>
+                <div class="project-item-icon-box">
+                  <Icon name="eye" size={18} />
+                </div>
+                <div class="cover" aria-hidden="true">
+                  <div class="cover-chrome">
+                    <i />
+                    <i />
+                    <i />
+                  </div>
+                  <code>
+                    <span class="cover-prompt">$</span> ./{p.slug ?? slug(p.name)}
+                  </code>
+                  <code class="cover-flags">{p.tags.slice(0, 2).map(flag).join(" ")}</code>
+                  {p.award && (
+                    <span class="cover-award">
+                      <Icon name="trophy" size={12} /> {p.award}
+                    </span>
+                  )}
+                </div>
+              </figure>
+              <h3 class="h3 project-title">{p.name}</h3>
+              <p class="project-category">{p.category}</p>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    projects.map((p, i) => (
+      <dialog class="modal" id={`project-${i}`}>
+        <button class="modal-close-btn" type="button" data-modal-close aria-label="Close">
+          <Icon name="close" size={18} />
+        </button>
+        <div class="modal-content">
+          <p class="modal-meta">{p.category}</p>
+          <h4 class="h3 modal-title">{p.name}</h4>
+          {p.award && (
+            <p class="award">
+              <Icon name="trophy" size={14} /> {p.award}
+            </p>
+          )}
+          <p>{p.blurb}</p>
+          <ul class="chip-list">
+            {p.tags.map((t) => (
+              <li class="chip">{t}</li>
+            ))}
+          </ul>
+          {p.links.length > 0 && (
+            <div class="modal-links">
+              {p.links.map((l) => (
+                <a class="btn-outline" href={l.href} target="_blank" rel="noreferrer">
+                  <Icon name={l.label === "Code" ? "github" : "external"} size={16} />
+                  <span>{l.label}</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </dialog>
+    ))
+  }
+</article>

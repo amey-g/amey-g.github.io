@@ -1,0 +1,71 @@
+---
+import Icon, { type IconName } from "./Icon.astro";
+import { profile } from "../data/content";
+
+const contacts: { icon: IconName; label: string; value: string; href?: string; download?: boolean }[] = [
+  { icon: "mail", label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+  { icon: "file", label: "Resume", value: "Download PDF", href: profile.resume, download: true },
+  { icon: "cap", label: "Studying", value: "MSE · CMU '26" },
+  { icon: "pin", label: "Location", value: "Pittsburgh, PA" },
+];
+
+const socials = profile.socials.filter((s) => s.label !== "Email");
+---
+
+<aside class="sidebar" data-sidebar>
+  <div class="sidebar-info">
+    <figure class="avatar-box">
+      <img src="/images/amey-portrait.jpg" alt="Photo of Amey Gupta" width="80" height="80" />
+    </figure>
+
+    <div class="info-content">
+      <h1 class="name" title={profile.name}>{profile.name}</h1>
+      <p class="title">Software Engineer</p>
+    </div>
+
+    <button class="info-more-btn" type="button" data-sidebar-btn aria-expanded="false">
+      <span>Show Contacts</span>
+      <Icon name="chevron" size={16} />
+    </button>
+  </div>
+
+  <div class="sidebar-info-more">
+    <div class="separator"></div>
+
+    <ul class="contacts-list">
+      {
+        contacts.map((c) => (
+          <li class="contact-item">
+            <div class="icon-box">
+              <Icon name={c.icon} size={16} />
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">{c.label}</p>
+              {c.href ? (
+                <a href={c.href} class="contact-link" download={c.download ? "Resume_Amey_Gupta.pdf" : undefined}>
+                  {c.value}
+                </a>
+              ) : (
+                <address>{c.value}</address>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="separator"></div>
+
+    <ul class="social-list">
+      {
+        socials.map((s) => (
+          <li>
+            <a href={s.href} class="social-link" target="_blank" rel="noreferrer" aria-label={s.label}>
+              <Icon name={s.label.toLowerCase() as IconName} size={18} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</aside>

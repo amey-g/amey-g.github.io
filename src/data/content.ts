@@ -21,6 +21,77 @@ export const stats = [
   { label: "CMU GPA", value: "4.1" },
 ];
 
+export const services = [
+  {
+    icon: "server",
+    title: "Distributed systems",
+    text: "High-throughput, fault-tolerant backends, like the Amazon Pay services handling 1M+ transactions a day.",
+  },
+  {
+    icon: "sparkles",
+    title: "AI & LLM tooling",
+    text: "RAG pipelines, anomaly detection and LLM context management that hold up in production.",
+  },
+  {
+    icon: "database",
+    title: "Data engineering",
+    text: "Schemas, pipelines and analytical queries that turn raw data into fast answers.",
+  },
+  {
+    icon: "app",
+    title: "Full-stack products",
+    text: "React frontends on well-tested APIs, observable and load-tested from day one.",
+  },
+];
+
+export const highlights = [
+  {
+    value: "1M+",
+    label: "daily transactions",
+    org: "Amazon",
+    detail:
+      "Amey engineered and maintained the high-throughput, fault-tolerant systems behind Amazon Pay transaction processing, sustaining 1M+ daily transactions and cutting latency by 27% through concurrency, batching, and caching.",
+  },
+  {
+    value: "87%",
+    label: "lower worst-case latency",
+    org: "OneCard",
+    detail:
+      "He architected the analytical backend for OneCard's OneMerchant dashboard with Java Micronaut and ClickHouse, designing schemas and aggregation queries that cut worst-case latency by 87%.",
+  },
+  {
+    value: "74%",
+    label: "less debugging effort",
+    org: "Alstom",
+    detail:
+      "His Python diagnostics service for autonomous train control shutdown logs, backed by a LangChain RAG pipeline, automated root-cause analysis and cut engineering debugging effort by 74%.",
+  },
+  {
+    value: "50%",
+    label: "fewer manual tickets",
+    org: "Amazon",
+    detail:
+      "He designed an event-driven failure detection and recovery microservice on AWS Step Functions that halved manual ticket volume and cut engineer intervention hours by 40%.",
+  },
+  {
+    value: "4.1",
+    label: "GPA at Carnegie Mellon",
+    org: "CMU",
+    detail:
+      "Amey is doing his Master of Software Engineering (Scalable Systems) at Carnegie Mellon's School of Computer Science, graduating in December 2026.",
+  },
+];
+
+// height is per logo so wordmarks of different shapes look the same visual size
+export const workplaces = [
+  { name: "Siemens Energy", logo: "/logos/siemens-energy.svg", height: 30 },
+  { name: "Alstom", logo: "/logos/alstom.svg", height: 30 },
+  { name: "Amazon", logo: "/logos/amazon.svg", height: 28 },
+  { name: "OneCard", logo: "/logos/onecard.png", height: 38 },
+  { name: "Microsoft", logo: "/logos/microsoft.svg", height: 24 },
+  { name: "William O'Neil", logo: "/logos/william-oneil.png", height: 27 },
+];
+
 export const facts = [
   { label: "Name", value: "Amey Gupta" },
   { label: "School", value: "Carnegie Mellon University" },
@@ -157,6 +228,8 @@ export const experience: Entry[] = [
 export const projects = [
   {
     name: "Context & Token Budget Manager",
+    slug: "ctx-budget",
+    category: "AI",
     blurb:
       "A prompt compression layer for LLMs that cuts input tokens without hurting quality, with a token-budget-aware context manager that ranks and prunes retrieved content by relevance. Improved response time by 20% on large-context prompts.",
     tags: ["LLMs", "RAG", "Python"],
@@ -164,6 +237,7 @@ export const projects = [
   },
   {
     name: "Tartan Tickets",
+    category: "Full-stack",
     blurb:
       "A full-stack event-ticketing platform on microservices: React/TypeScript frontend, Node auth, ticket and payment services behind an API gateway, and PostgreSQL. Hardened with Prometheus, Grafana, Loki and Tempo observability, SLO alerting, Toxiproxy chaos experiments and k6 load tests.",
     tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "Docker", "Grafana", "k6"],
@@ -171,6 +245,7 @@ export const projects = [
   },
   {
     name: "D3-Mandates",
+    category: "Web3",
     blurb:
       "An automation protocol for systematic investing on Ethereum: pick a basket of assets and schedule recurring transactions without signing each one. Won prizes from Arbitrum and Scroll zkEVM at ETHIndia'23.",
     tags: ["Solidity", "Next.js", "TypeScript", "Postgres", "Biconomy SDK"],
@@ -182,6 +257,8 @@ export const projects = [
   },
   {
     name: "Texture Classification Review",
+    slug: "texture-review",
+    category: "Research",
     blurb:
       "Research paper comparing machine learning and deep learning techniques for texture classification, using a Gabor filter and discrete wavelet transform based feature extractor.",
     tags: ["Research", "Deep Learning", "Python"],
@@ -189,6 +266,7 @@ export const projects = [
   },
   {
     name: "Tasker API",
+    category: "Backend",
     blurb:
       "A REST API for a multi-user task manager with full CRUD, JWT-authenticated routes, file uploads and account management.",
     tags: ["Node.js", "Express", "MongoDB", "JWT"],
@@ -196,6 +274,7 @@ export const projects = [
   },
   {
     name: "Chatri",
+    category: "Full-stack",
     blurb:
       "A room-based anonymous chat app with live location sharing and a profanity filter that blocks abusive messages.",
     tags: ["Node.js", "Socket.IO", "Express"],
@@ -203,6 +282,7 @@ export const projects = [
   },
   {
     name: "Weatherly",
+    category: "Full-stack",
     blurb: "Type in any place and get a real-time weather report, powered by the Weatherstack API.",
     tags: ["Node.js", "Express", "Weatherstack API"],
     links: [{ label: "Code", href: "https://github.com/amey-g/weather-app" }],
@@ -239,9 +319,9 @@ export const interests = [
 ];
 
 export const places = [
-  { id: "pittsburgh", name: "Pittsburgh", caption: "Now: MSE at CMU" },
-  { id: "bangalore", name: "Bangalore", caption: "Amazon Pay at Amazon" },
-  { id: "pune", name: "Pune", caption: "Backend at OneCard" },
-  { id: "pilani", name: "Pilani", caption: "Four years at BITS" },
-  { id: "delhi", name: "New Delhi", caption: "Hometown" },
+  { id: "pittsburgh", name: "Pittsburgh", caption: "Now: MSE at CMU", years: "2025 – now" },
+  { id: "bangalore", name: "Bangalore", caption: "Amazon Pay at Amazon", years: "2024 – 2025" },
+  { id: "pune", name: "Pune", caption: "Backend at OneCard", years: "2023 – 2024" },
+  { id: "pilani", name: "Pilani", caption: "Four years at BITS", years: "2019 – 2023" },
+  { id: "delhi", name: "New Delhi", caption: "Hometown", years: "Where I grew up" },
 ];

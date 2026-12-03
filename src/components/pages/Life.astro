@@ -1,0 +1,58 @@
+---
+import { interests, places } from "../../data/content";
+
+const kind = (name: string) =>
+  ["Football", "Cricket"].includes(name) ? "Sport" : ["Food", "Chai"].includes(name) ? "Fuel" : "Hobby";
+
+const { active = false } = Astro.props;
+---
+
+<article class:list={["blog", { active }]} data-page="life">
+  <header>
+    <h2 class="h2 article-title">Life</h2>
+  </header>
+
+  <section class="blog-posts">
+    <h3 class="h3 blog-section-title">Off the clock</h3>
+    <ul class="blog-posts-list">
+      {
+        interests.map((it) => (
+          <li class="blog-post-item">
+            <figure class="blog-banner-box blog-banner-art">
+              <img src={it.image} alt="" loading="lazy" />
+            </figure>
+            <div class="blog-content">
+              <div class="blog-meta">
+                <p class="blog-category">{kind(it.name)}</p>
+              </div>
+              <h4 class="h3 blog-item-title">{it.name}</h4>
+              <p class="blog-text">{it.note}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="blog-posts">
+    <h3 class="h3 blog-section-title">Places I've called home</h3>
+    <ul class="blog-posts-list">
+      {
+        places.map((pl) => (
+          <li class="blog-post-item">
+            <figure class="blog-banner-box">
+              <img src={`/scene/view-${pl.id}-day.webp`} alt={`Illustrated view of ${pl.name}`} loading="lazy" />
+            </figure>
+            <div class="blog-content">
+              <div class="blog-meta">
+                <p class="blog-category">{pl.years}</p>
+              </div>
+              <h4 class="h3 blog-item-title">{pl.name}</h4>
+              <p class="blog-text">{pl.caption}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</article>

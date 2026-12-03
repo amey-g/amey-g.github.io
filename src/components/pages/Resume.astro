@@ -1,0 +1,90 @@
+---
+import Icon from "../Icon.astro";
+import { education, experience, profile, skills, type Entry } from "../../data/content";
+
+const timelines: { title: string; icon: "book" | "briefcase"; items: Entry[] }[] = [
+  { title: "Education", icon: "book", items: education },
+  { title: "Experience", icon: "briefcase", items: experience },
+];
+
+const { active = false } = Astro.props;
+---
+
+<article class:list={["resume", { active }]} data-page="resume">
+  <header>
+    <h2 class="h2 article-title">Resume</h2>
+  </header>
+
+  {
+    timelines.map((t) => (
+      <section class="timeline">
+        <div class="title-wrapper">
+          <div class="icon-box">
+            <Icon name={t.icon} size={18} />
+          </div>
+          <h3 class="h3">{t.title}</h3>
+        </div>
+
+        <ol class="timeline-list">
+          {t.items.map((e) => (
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">
+                {e.href ? (
+                  <a href={e.href} target="_blank" rel="noreferrer">
+                    {e.org}
+                  </a>
+                ) : (
+                  e.org
+                )}
+              </h4>
+              <p class="timeline-role">{e.role}</p>
+              <span>
+                {e.period}
+                {e.location && ` · ${e.location}`}
+              </span>
+              {e.points && (
+                <ul class="timeline-points">
+                  {e.points.map((p) => (
+                    <li>{p}</li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+
+  <section class="skill">
+    <div class="title-wrapper">
+      <div class="icon-box">
+        <Icon name="wrench" size={18} />
+      </div>
+      <h3 class="h3">My toolbox</h3>
+    </div>
+
+    <ul class="skills-list content-card">
+      {
+        skills.map((g) => (
+          <li class="skills-item">
+            <h5 class="h5">{g.group}</h5>
+            <ul class="chip-list">
+              {g.items.map((s) => (
+                <li class="chip">{s}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="resume-cta">
+    <p>Prefer the one-page version?</p>
+    <a class="btn-outline" href={profile.resume} download="Resume_Amey_Gupta.pdf">
+      <Icon name="file" size={16} />
+      <span>Download PDF</span>
+    </a>
+  </section>
+</article>
